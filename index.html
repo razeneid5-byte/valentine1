@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #ffc0cb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 80px;
+    border-radius: 50px;
+    width: 360px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    z-index: 2;
+  }
+
+  img {
+    width: 360px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+  }
+
+  .hearts {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  h1 {
+    color: black;
+    font-size: 24px;
+  }
+
+  h1 span {
+    font-weight: bold;
+  }
+
+  .buttons {
+    margin-top: 35px;
+    height: 80px;
+    position: relative;
+  }
+
+  #yesBtn {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    background: red;
+    color: white;
+  }
+
+  #noBtn {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    background: black;
+    color: white;
+    position: fixed;
+    top: 50%;
+    left: 10%;
+    cursor: not-allowed;
+    z-index: 3;
+  }
+
+  .message {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #555;
+  }
+
+  .notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    animation: pop 10s forwards;
+    font-size: 24px;
+    max-width: 260px;
+    z-index: 5;
+  }
+
+  @keyframes pop {
+    0% { opacity: 0; transform: translateY(-10px); }
+    10% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+
+  .heart {
+    position: fixed;
+    font-size: 20px;
+    animation: float 3s linear forwards;
+    z-index: 10;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(0) scale(5);
+      opacity: 5;
+    }
+    to {
+      transform: translateY(-140px) scale(1.8);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <!-- REAL FLAMINGO -->
+  <img src="https://i.postimg.cc/g2dgrfK0/Flamingo.png" alt="Flamingo">
+
+  <div class="hearts">💗 💕 💖 💕 💗</div>
+
+  <h1><span>Nikki</span>, would you be my Valentine?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">❤️ Yes</button>
+  </div>
+
+  <div class="message">
+    "No" seems a bit shy… but you can never click it  
+    (try, I dare you) 😈
+  </div>
+</div>
+
+<button id="noBtn">💔 No</button>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+
+  const jokes = [
+    "A gift that keeps giving… a black friend replaced with a pink one 🦩😏",
+    "Gone wild AND gone public?? Beach or forest?? 🤔 …Nope. Jacuzzi.",
+    "Let’s not forget Azoren 🌊💭",
+    "Nice try 😌",
+    "Emotionally you clicked yes already",
+    "The flamingo has spoken 🦩"
+  ];
+let jokeIndex = 0;
+
+  let angle = 0;
+
+  function orbitNoButton() {
+    angle += 0.006;
+    const radiusX = window.innerWidth / 2 - 100;
+    const radiusY = window.innerHeight / 2 - 100;
+
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    const x = centerX + radiusX * Math.cos(angle);
+    const y = centerY + radiusY * Math.sin(angle);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    requestAnimationFrame(orbitNoButton);
+  }
+
+  orbitNoButton();
+
+  let lastJokeTime = 0;
+
+noBtn.addEventListener("mouseenter", () => {
+  const now = Date.now();
+  if (now - lastJokeTime > 2000) { // 2 second cooldown
+    showNotification();
+    lastJokeTime = now;
+  }
+});
+
+
+  function showNotification() {
+  const note = document.createElement("div");
+  note.className = "notification";
+
+  note.innerText = jokes[jokeIndex];
+  jokeIndex = (jokeIndex + 1) % jokes.length; // cycle, no repeats
+
+  document.body.appendChild(note);
+  setTimeout(() => note.remove(), 5000);
+}
+
+  yesBtn.addEventListener("click", () => {
+    for (let i = 0; i < 45; i++) createHeart();
+    setTimeout(() => {
+      alert("YES!!! 💖🦩 Best Valentine ever 🥰");
+    }, 3000);
+  });
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = Math.random() > 0.5 ? "💖" : "💗";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    heart.style.fontSize = 36 + Math.random() * 90 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 20000);
+  }
+</script>
+
+</body>
+</html>
